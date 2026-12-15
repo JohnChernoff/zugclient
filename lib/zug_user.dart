@@ -67,7 +67,7 @@ class UniqueName {
   const UniqueName(this.name,this.source);
   factory UniqueName.fromData(MsgData? data, {defaultName = const UniqueName("?",LoginType.none),}) {
     if (data == null) return defaultName;
-
+    //print("Unique Name Data: $data");
     return UniqueName(
         data[fieldUniqueName]?[fieldName] ?? data[fieldName] ?? "?",
         LoginType.fromString(data[fieldUniqueName]?[fieldAuthSource] ?? data[fieldAuthSource] ?? "?") ?? LoginType.none);

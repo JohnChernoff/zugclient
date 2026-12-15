@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:logging/logging.dart';
 import 'package:provider/provider.dart';
 import 'package:zug_utils/zug_dialogs.dart';
-import 'package:zug_utils/zug_utils.dart';
 import 'package:zugclient/splash_page.dart';
 import 'package:zugclient/zug_chat.dart';
 import 'package:zugclient/zug_model.dart';
@@ -86,8 +85,8 @@ abstract class ZugApp extends StatelessWidget {
     List<LoginType> allowedLoginTypes = LoginType.values,
   }) {
     return SplashPage(model,
-        imgLandscape: splashLandImgPath != null ? Image(image: ZugUtils.getAssetImage(splashLandImgPath!),fit: BoxFit.fill) : null,
-        imgPortrait: splashPortImgPath != null ? Image(image: ZugUtils.getAssetImage(splashPortImgPath!),fit: BoxFit.fill) : null,
+        imgLandscape: splashLandImgPath != null ? Image(image: AssetImage(splashLandImgPath!),fit: BoxFit.fill) : null,
+        imgPortrait: splashPortImgPath != null ? Image(image: AssetImage(splashPortImgPath!),fit: BoxFit.fill) : null,
         allowedLoginTypes: allowedLoginTypes
     );
   }

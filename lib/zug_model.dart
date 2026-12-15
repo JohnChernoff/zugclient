@@ -32,17 +32,20 @@ typedef MsgData = Map<String,dynamic>;
 enum AudioOpt {sound,soundVol,music,musicVol}
 enum ZugClientOpt {debug}
 enum LoginType {
-  none(null,Icon(Icons.person_outline)),
-  bot(null,Icon(Icons.smart_toy_outlined)),
-  lichess("lichess.org",Icon(FontAwesomeIcons.chessKnight)),
-  google("google.com",Icon(FontAwesomeIcons.google));
+  none(null, Icon(Icons.person_outline)),
+  bot(null, Icon(Icons.smart_toy_outlined)),
+  lichess("lichess.org", FaIcon(FontAwesomeIcons.chessKnight)),
+  google("google.com", FaIcon(FontAwesomeIcons.google));
+
   final String? url;
-  final Icon icon;
-  const LoginType(this.url,this.icon);
+  final Widget icon;
+  const LoginType(this.url, this.icon);
+
   static LoginType? fromString(String str) {
     for (LoginType t in values) {
       if (str.toLowerCase() == t.name) return t;
-    } return null;
+    }
+    return null;
   }
 }
 
