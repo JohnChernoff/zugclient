@@ -131,6 +131,8 @@ class ZugHome extends StatefulWidget {
 
 enum PageType { main,lobby,options,splash,none }
 
+Duration pageTransition(Enum page) => const Duration(milliseconds: 250);
+
 class ZugPage {
   Icon icon;
   Enum type;
@@ -158,26 +160,24 @@ class _ZugHomeState extends State<ZugHome> {
     // and subtle switching animation.
     var mainArea = ColoredBox(
       color: colorScheme.surfaceContainerHighest,
-      child: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 250),
-        transitionBuilder: (child, animation) {
-          final curved = CurvedAnimation(parent: animation, curve: Curves.easeInOut);
-          return FadeTransition(
-            opacity: curved,
-            child: ScaleTransition(
-              scale: Tween<double>(begin: 0.97, end: 1.0).animate(curved),
-              child: child,
-            ),
-          );
-        },
-        child: ValueListenableBuilder<Enum>(
-          valueListenable: model.pageNotifier,
-          builder: (context, pageType, _) {
-            return KeyedSubtree(
-              key: ValueKey(pageType), // Important: unique key per page type
-              child: _buildPageForType(model, pageType),
+      child: ValueListenableBuilder<Enum>(
+        valueListenable: model.pageNotifier,
+        builder: (context, pageType, _) => AnimatedSwitcher(
+          duration: pageTransition(pageType),
+          transitionBuilder: (child, animation) {
+            final curved = CurvedAnimation(parent: animation, curve: Curves.easeInOut);
+            return FadeTransition(
+              opacity: curved,
+              child: ScaleTransition(
+                scale: Tween<double>(begin: 0.97, end: 1.0).animate(curved),
+                child: child,
+              ),
             );
           },
+          child: KeyedSubtree(
+            key: ValueKey(pageType),
+            child: _buildPageForType(model, pageType),
+          ),
         ),
       ),
     );
