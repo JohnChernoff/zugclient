@@ -365,20 +365,19 @@ abstract class ZugModel extends ChangeNotifier {
   }
 
   void switchAreaID(String? id, {unObs = true}) {
-    final i = id ?? noAreaID;
-    if (currentArea.id != i) {
-      if (areas[i] != null) {
-        if (currentArea.exists && currentArea != noArea && unObs) {
-          send(ClientMsg.unObs,data:{ fieldAreaID : currentArea.id });
-        }
-        switchArea(areas[i]);
-      }
-      else {
-        currentArea = noArea;
-        update(); //TODO: can this be done for all games?
-      }
-      log.info("Switched to area: ${currentArea.id}"); //update();
+    final target = areas[id ?? noAreaID] ?? noArea;
+    if (identical(target, currentArea)) return;        // same object, not just same ID
+    final leaving = currentArea;
+    if (unObs && leaving != noArea && leaving.exists && identical(areas[leaving.id], leaving)) {
+      send(ClientMsg.unObs, data: {fieldAreaID: leaving.id});
     }
+    if (target == noArea) {
+      currentArea = noArea;
+      update();
+    } else {
+      switchArea(target);
+    }
+    log.info("Switched to area: ${currentArea.id}");
   }
 
   void handleMsg(dynamic msg) {
