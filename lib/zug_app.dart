@@ -104,7 +104,7 @@ abstract class ZugApp extends StatelessWidget {
   }
 
   Duration pageTransition(Enum page) => const Duration(milliseconds: 250);
-
+  Duration pageExit(Enum page) => const Duration(milliseconds: 250);
 }
 
 class ZugHome extends StatefulWidget {
@@ -177,6 +177,7 @@ class _ZugHomeState extends State<ZugHome> {
         valueListenable: model.pageNotifier,
         builder: (context, pageType, _) => AnimatedSwitcher(
           duration: widget.app.pageTransition(pageType),
+          reverseDuration: widget.app.pageExit(pageType),
           transitionBuilder: (child, animation) {
             //animation.addStatusListener((s) => debugPrint("${DateTime.now()} anim ${child.key} $s"));
             final curved = CurvedAnimation(parent: animation, curve: Curves.easeInOut);
