@@ -173,28 +173,41 @@ class _ZugHomeState extends State<ZugHome> {
     // and subtle switching animation.
     var mainArea = ColoredBox(
       color: colorScheme.surfaceContainerHighest,
-      child: ValueListenableBuilder<Enum>(
-        valueListenable: model.pageNotifier,
-        builder: (context, pageType, _) => AnimatedSwitcher(
-          duration: widget.app.pageTransition(pageType),
-          reverseDuration: widget.app.pageExit(pageType),
-          transitionBuilder: (child, animation) {
-            //animation.addStatusListener((s) => debugPrint("${DateTime.now()} anim ${child.key} $s"));
-            final curved = CurvedAnimation(parent: animation, curve: Curves.easeInOut);
-            return FadeTransition(
-              opacity: curved,
-              child: ScaleTransition(
-                scale: Tween<double>(begin: 0.97, end: 1.0).animate(curved),
-                child: child,
-              ),
-            );
-          },
-          child: KeyedSubtree(
-            key: ValueKey(pageType),
-            child: _buildPageForType(model, pageType),
+      child: Stack(fit: StackFit.expand, children: [
+        ValueListenableBuilder<Enum>(            // the page switcher, as now
+          valueListenable: model.pageNotifier,
+          builder: (context, pageType, _) => AnimatedSwitcher(duration: widget.app.pageTransition(pageType),
+            reverseDuration: widget.app.pageExit(pageType),
+            transitionBuilder: (child, animation) {
+              //animation.addStatusListener((s) => debugPrint("${DateTime.now()} anim ${child.key} $s"));
+              final curved = CurvedAnimation(parent: animation, curve: Curves.easeInOut);
+              return FadeTransition(
+                opacity: curved,
+                child: ScaleTransition(
+                  scale: Tween<double>(begin: 0.97, end: 1.0).animate(curved),
+                  child: child,
+                ),
+              );
+            },
+            child: KeyedSubtree(
+              key: ValueKey(pageType),
+              child: _buildPageForType(model, pageType),
+            ),
           ),
         ),
-      ),
+        Positioned.fill(
+          child: IgnorePointer(
+            child: ValueListenableBuilder<bool>(
+              valueListenable: model.blackout,
+              builder: (context, dark, _) => AnimatedOpacity(
+                opacity: dark ? 1 : 0,
+                duration: const Duration(milliseconds: 300),
+                child: const ColoredBox(color: Colors.black),
+              ),
+            ),
+          ),
+        ),
+      ]),
     );
 
     return Scaffold(

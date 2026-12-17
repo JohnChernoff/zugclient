@@ -130,10 +130,18 @@ abstract class ZugModel extends ChangeNotifier {
   Map<String,ValueNotifier<bool?>> dialogTracker = {};
   ValueNotifier<Enum> get pageNotifier => _pageNotifier;
   Enum get currentPage => _pageNotifier.value; //set currentPage(PageType p) => _pageNotifier.value = p;
+  final ValueNotifier<bool> blackout = ValueNotifier(false);
 
   void gotoPage(Enum p) {
     log.fine("-> ${p.name}");
     _pageNotifier.value = p;
+  }
+
+  Future<void> gotoPageThroughBlack(Enum p, {Duration fade = const Duration(milliseconds: 300)}) async {
+    blackout.value = true;            // ValueNotifier<bool> the overlay listens to
+    await Future.delayed(fade);
+    gotoPage(p);
+    blackout.value = false;
   }
 
   Area createArea(MsgData? data);
