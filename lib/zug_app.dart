@@ -150,6 +150,18 @@ class ZugPage {
   bool isVisible(ZugModel model) => visible?.call(model) ?? true;
 }
 
+class _Probe extends StatefulWidget {
+  final Widget child;
+  const _Probe(this.child);
+  @override State<_Probe> createState() => _ProbeState();
+}
+
+class _ProbeState extends State<_Probe> {
+  @override void initState() { super.initState(); debugPrint("switcher CREATED"); }
+  @override void dispose() { debugPrint("switcher DISPOSED"); super.dispose(); }
+  @override Widget build(BuildContext context) => widget.child;
+}
+
 class _ZugHomeState extends State<ZugHome> {
 
   @override
@@ -166,6 +178,7 @@ class _ZugHomeState extends State<ZugHome> {
         builder: (context, pageType, _) => AnimatedSwitcher(
           duration: widget.app.pageTransition(pageType),
           transitionBuilder: (child, animation) {
+            //animation.addStatusListener((s) => debugPrint("${DateTime.now()} anim ${child.key} $s"));
             final curved = CurvedAnimation(parent: animation, curve: Curves.easeInOut);
             return FadeTransition(
               opacity: curved,
