@@ -102,6 +102,9 @@ abstract class ZugApp extends StatelessWidget {
       title: txt ?? defaultTxt,
     );
   }
+
+  Duration pageTransition(Enum page) => const Duration(milliseconds: 250);
+
 }
 
 class ZugHome extends StatefulWidget {
@@ -130,8 +133,6 @@ class ZugHome extends StatefulWidget {
 }
 
 enum PageType { main,lobby,options,splash,none }
-
-Duration pageTransition(Enum page) => const Duration(milliseconds: 250);
 
 class ZugPage {
   Icon icon;
@@ -163,7 +164,7 @@ class _ZugHomeState extends State<ZugHome> {
       child: ValueListenableBuilder<Enum>(
         valueListenable: model.pageNotifier,
         builder: (context, pageType, _) => AnimatedSwitcher(
-          duration: pageTransition(pageType),
+          duration: widget.app.pageTransition(pageType),
           transitionBuilder: (child, animation) {
             final curved = CurvedAnimation(parent: animation, curve: Curves.easeInOut);
             return FadeTransition(
